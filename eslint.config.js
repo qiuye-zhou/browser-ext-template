@@ -24,7 +24,11 @@ export default [
   {
     files: ['src/**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
     languageOptions: {
-      globals: { ...globals.browser },
+      globals: {
+        ...globals.browser,
+        // browser 由 unplugin-auto-import 自动注入（来自 webextension-polyfill）
+        browser: 'readonly',
+      },
     },
   },
   // 全局变量设置 - 构建脚本使用 Node 全局变量
